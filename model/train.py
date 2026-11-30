@@ -1,8 +1,8 @@
 ﻿"""Fine-tune EfficientNet-B0 on the HAM10000 lesion-level splits.
 
 Runs on a GPU notebook (Kaggle). Inputs:
-  DATA_ROOT  folder with HAM10000_metadata.csv and the image folders
-  SPLIT_DIR  folder with train.csv, val.csv, test.csv from model/split.py
+ DATA_ROOT = '/kaggle/input/datasets/kmader/skin-cancer-mnist-ham10000'
+SPLIT_DIR = '/kaggle/input/datasets/gunjankhatri31/skinscan-splits'
 
 Outputs in OUT_DIR: best.pt (best checkpoint) and metrics.json.
 """
