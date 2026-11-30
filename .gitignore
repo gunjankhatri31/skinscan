@@ -1,0 +1,23 @@
+# Dataset: too large for GitHub, and the license limits redistribution
+*.zip
+*.kaggle-partial
+ham10000/
+data/
+
+# Secrets
+kaggle.json
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model weights: large files, share through a release or a hosting service instead
+*.pt
+*.pth
+
+# Node
+node_modules/
+dist/
