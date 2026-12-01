@@ -1,0 +1,1588 @@
+{
+  "rule": "highest threshold with validation melanoma recall >= 0.85",
+  "target_met_on_validation": true,
+  "chosen_threshold": 0.23,
+  "validation_sweep": [
+    {
+      "threshold": 0.05,
+      "melanoma_recall": 0.939,
+      "melanoma_precision": 0.2078,
+      "other_flagged_rate": 0.4444,
+      "macro_f1": 0.5256,
+      "confusion_matrix": [
+        [
+          734,
+          587
+        ],
+        [
+          10,
+          154
+        ]
+      ]
+    },
+    {
+      "threshold": 0.06,
+      "melanoma_recall": 0.9329,
+      "melanoma_precision": 0.2131,
+      "other_flagged_rate": 0.4277,
+      "macro_f1": 0.5355,
+      "confusion_matrix": [
+        [
+          756,
+          565
+        ],
+        [
+          11,
+          153
+        ]
+      ]
+    },
+    {
+      "threshold": 0.07,
+      "melanoma_recall": 0.9329,
+      "melanoma_precision": 0.2214,
+      "other_flagged_rate": 0.4073,
+      "macro_f1": 0.5492,
+      "confusion_matrix": [
+        [
+          783,
+          538
+        ],
+        [
+          11,
+          153
+        ]
+      ]
+    },
+    {
+      "threshold": 0.08,
+      "melanoma_recall": 0.9207,
+      "melanoma_precision": 0.2305,
+      "other_flagged_rate": 0.3815,
+      "macro_f1": 0.5642,
+      "confusion_matrix": [
+        [
+          817,
+          504
+        ],
+        [
+          13,
+          151
+        ]
+      ]
+    },
+    {
+      "threshold": 0.09,
+      "melanoma_recall": 0.9146,
+      "melanoma_precision": 0.2377,
+      "other_flagged_rate": 0.3641,
+      "macro_f1": 0.5749,
+      "confusion_matrix": [
+        [
+          840,
+          481
+        ],
+        [
+          14,
+          150
+        ]
+      ]
+    },
+    {
+      "threshold": 0.1,
+      "melanoma_recall": 0.9085,
+      "melanoma_precision": 0.2431,
+      "other_flagged_rate": 0.3512,
+      "macro_f1": 0.5826,
+      "confusion_matrix": [
+        [
+          857,
+          464
+        ],
+        [
+          15,
+          149
+        ]
+      ]
+    },
+    {
+      "threshold": 0.11,
+      "melanoma_recall": 0.9085,
+      "melanoma_precision": 0.2496,
+      "other_flagged_rate": 0.3391,
+      "macro_f1": 0.591,
+      "confusion_matrix": [
+        [
+          873,
+          448
+        ],
+        [
+          15,
+          149
+        ]
+      ]
+    },
+    {
+      "threshold": 0.12,
+      "melanoma_recall": 0.9024,
+      "melanoma_precision": 0.2534,
+      "other_flagged_rate": 0.3301,
+      "macro_f1": 0.5962,
+      "confusion_matrix": [
+        [
+          885,
+          436
+        ],
+        [
+          16,
+          148
+        ]
+      ]
+    },
+    {
+      "threshold": 0.13,
+      "melanoma_recall": 0.9024,
+      "melanoma_precision": 0.2619,
+      "other_flagged_rate": 0.3157,
+      "macro_f1": 0.6064,
+      "confusion_matrix": [
+        [
+          904,
+          417
+        ],
+        [
+          16,
+          148
+        ]
+      ]
+    },
+    {
+      "threshold": 0.14,
+      "melanoma_recall": 0.8963,
+      "melanoma_precision": 0.2668,
+      "other_flagged_rate": 0.3058,
+      "macro_f1": 0.6122,
+      "confusion_matrix": [
+        [
+          917,
+          404
+        ],
+        [
+          17,
+          147
+        ]
+      ]
+    },
+    {
+      "threshold": 0.15,
+      "melanoma_recall": 0.8963,
+      "melanoma_precision": 0.2717,
+      "other_flagged_rate": 0.2983,
+      "macro_f1": 0.6178,
+      "confusion_matrix": [
+        [
+          927,
+          394
+        ],
+        [
+          17,
+          147
+        ]
+      ]
+    },
+    {
+      "threshold": 0.16,
+      "melanoma_recall": 0.8963,
+      "melanoma_precision": 0.28,
+      "other_flagged_rate": 0.2861,
+      "macro_f1": 0.6268,
+      "confusion_matrix": [
+        [
+          943,
+          378
+        ],
+        [
+          17,
+          147
+        ]
+      ]
+    },
+    {
+      "threshold": 0.17,
+      "melanoma_recall": 0.8902,
+      "melanoma_precision": 0.284,
+      "other_flagged_rate": 0.2786,
+      "macro_f1": 0.6311,
+      "confusion_matrix": [
+        [
+          953,
+          368
+        ],
+        [
+          18,
+          146
+        ]
+      ]
+    },
+    {
+      "threshold": 0.18,
+      "melanoma_recall": 0.878,
+      "melanoma_precision": 0.2874,
+      "other_flagged_rate": 0.2702,
+      "macro_f1": 0.6348,
+      "confusion_matrix": [
+        [
+          964,
+          357
+        ],
+        [
+          20,
+          144
+        ]
+      ]
+    },
+    {
+      "threshold": 0.19,
+      "melanoma_recall": 0.872,
+      "melanoma_precision": 0.2907,
+      "other_flagged_rate": 0.2642,
+      "macro_f1": 0.638,
+      "confusion_matrix": [
+        [
+          972,
+          349
+        ],
+        [
+          21,
+          143
+        ]
+      ]
+    },
+    {
+      "threshold": 0.2,
+      "melanoma_recall": 0.8659,
+      "melanoma_precision": 0.3008,
+      "other_flagged_rate": 0.2498,
+      "macro_f1": 0.6479,
+      "confusion_matrix": [
+        [
+          991,
+          330
+        ],
+        [
+          22,
+          142
+        ]
+      ]
+    },
+    {
+      "threshold": 0.21,
+      "melanoma_recall": 0.8537,
+      "melanoma_precision": 0.3004,
+      "other_flagged_rate": 0.2468,
+      "macro_f1": 0.6474,
+      "confusion_matrix": [
+        [
+          995,
+          326
+        ],
+        [
+          24,
+          140
+        ]
+      ]
+    },
+    {
+      "threshold": 0.22,
+      "melanoma_recall": 0.8537,
+      "melanoma_precision": 0.3084,
+      "other_flagged_rate": 0.2377,
+      "macro_f1": 0.6547,
+      "confusion_matrix": [
+        [
+          1007,
+          314
+        ],
+        [
+          24,
+          140
+        ]
+      ]
+    },
+    {
+      "threshold": 0.23,
+      "melanoma_recall": 0.8537,
+      "melanoma_precision": 0.3167,
+      "other_flagged_rate": 0.2286,
+      "macro_f1": 0.6621,
+      "confusion_matrix": [
+        [
+          1019,
+          302
+        ],
+        [
+          24,
+          140
+        ]
+      ]
+    },
+    {
+      "threshold": 0.24,
+      "melanoma_recall": 0.8293,
+      "melanoma_precision": 0.317,
+      "other_flagged_rate": 0.2218,
+      "macro_f1": 0.6618,
+      "confusion_matrix": [
+        [
+          1028,
+          293
+        ],
+        [
+          28,
+          136
+        ]
+      ]
+    },
+    {
+      "threshold": 0.25,
+      "melanoma_recall": 0.8171,
+      "melanoma_precision": 0.3229,
+      "other_flagged_rate": 0.2127,
+      "macro_f1": 0.6664,
+      "confusion_matrix": [
+        [
+          1040,
+          281
+        ],
+        [
+          30,
+          134
+        ]
+      ]
+    },
+    {
+      "threshold": 0.26,
+      "melanoma_recall": 0.8171,
+      "melanoma_precision": 0.3292,
+      "other_flagged_rate": 0.2067,
+      "macro_f1": 0.6715,
+      "confusion_matrix": [
+        [
+          1048,
+          273
+        ],
+        [
+          30,
+          134
+        ]
+      ]
+    },
+    {
+      "threshold": 0.27,
+      "melanoma_recall": 0.7988,
+      "melanoma_precision": 0.3316,
+      "other_flagged_rate": 0.1998,
+      "macro_f1": 0.6728,
+      "confusion_matrix": [
+        [
+          1057,
+          264
+        ],
+        [
+          33,
+          131
+        ]
+      ]
+    },
+    {
+      "threshold": 0.28,
+      "melanoma_recall": 0.7927,
+      "melanoma_precision": 0.3359,
+      "other_flagged_rate": 0.1945,
+      "macro_f1": 0.6758,
+      "confusion_matrix": [
+        [
+          1064,
+          257
+        ],
+        [
+          34,
+          130
+        ]
+      ]
+    },
+    {
+      "threshold": 0.29,
+      "melanoma_recall": 0.7866,
+      "melanoma_precision": 0.3422,
+      "other_flagged_rate": 0.1877,
+      "macro_f1": 0.6802,
+      "confusion_matrix": [
+        [
+          1073,
+          248
+        ],
+        [
+          35,
+          129
+        ]
+      ]
+    },
+    {
+      "threshold": 0.3,
+      "melanoma_recall": 0.7805,
+      "melanoma_precision": 0.3516,
+      "other_flagged_rate": 0.1787,
+      "macro_f1": 0.6867,
+      "confusion_matrix": [
+        [
+          1085,
+          236
+        ],
+        [
+          36,
+          128
+        ]
+      ]
+    },
+    {
+      "threshold": 0.31,
+      "melanoma_recall": 0.7805,
+      "melanoma_precision": 0.3575,
+      "other_flagged_rate": 0.1741,
+      "macro_f1": 0.6909,
+      "confusion_matrix": [
+        [
+          1091,
+          230
+        ],
+        [
+          36,
+          128
+        ]
+      ]
+    },
+    {
+      "threshold": 0.32,
+      "melanoma_recall": 0.7744,
+      "melanoma_precision": 0.3608,
+      "other_flagged_rate": 0.1703,
+      "macro_f1": 0.6927,
+      "confusion_matrix": [
+        [
+          1096,
+          225
+        ],
+        [
+          37,
+          127
+        ]
+      ]
+    },
+    {
+      "threshold": 0.33,
+      "melanoma_recall": 0.7561,
+      "melanoma_precision": 0.3626,
+      "other_flagged_rate": 0.165,
+      "macro_f1": 0.6927,
+      "confusion_matrix": [
+        [
+          1103,
+          218
+        ],
+        [
+          40,
+          124
+        ]
+      ]
+    },
+    {
+      "threshold": 0.34,
+      "melanoma_recall": 0.7378,
+      "melanoma_precision": 0.3634,
+      "other_flagged_rate": 0.1605,
+      "macro_f1": 0.6919,
+      "confusion_matrix": [
+        [
+          1109,
+          212
+        ],
+        [
+          43,
+          121
+        ]
+      ]
+    },
+    {
+      "threshold": 0.35,
+      "melanoma_recall": 0.7378,
+      "melanoma_precision": 0.3735,
+      "other_flagged_rate": 0.1537,
+      "macro_f1": 0.6984,
+      "confusion_matrix": [
+        [
+          1118,
+          203
+        ],
+        [
+          43,
+          121
+        ]
+      ]
+    },
+    {
+      "threshold": 0.36,
+      "melanoma_recall": 0.7317,
+      "melanoma_precision": 0.3785,
+      "other_flagged_rate": 0.1491,
+      "macro_f1": 0.7011,
+      "confusion_matrix": [
+        [
+          1124,
+          197
+        ],
+        [
+          44,
+          120
+        ]
+      ]
+    },
+    {
+      "threshold": 0.37,
+      "melanoma_recall": 0.7256,
+      "melanoma_precision": 0.379,
+      "other_flagged_rate": 0.1476,
+      "macro_f1": 0.7008,
+      "confusion_matrix": [
+        [
+          1126,
+          195
+        ],
+        [
+          45,
+          119
+        ]
+      ]
+    },
+    {
+      "threshold": 0.38,
+      "melanoma_recall": 0.7073,
+      "melanoma_precision": 0.3791,
+      "other_flagged_rate": 0.1438,
+      "macro_f1": 0.6992,
+      "confusion_matrix": [
+        [
+          1131,
+          190
+        ],
+        [
+          48,
+          116
+        ]
+      ]
+    },
+    {
+      "threshold": 0.39,
+      "melanoma_recall": 0.7073,
+      "melanoma_precision": 0.3867,
+      "other_flagged_rate": 0.1393,
+      "macro_f1": 0.7037,
+      "confusion_matrix": [
+        [
+          1137,
+          184
+        ],
+        [
+          48,
+          116
+        ]
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "melanoma_recall": 0.7073,
+      "melanoma_precision": 0.3906,
+      "other_flagged_rate": 0.137,
+      "macro_f1": 0.706,
+      "confusion_matrix": [
+        [
+          1140,
+          181
+        ],
+        [
+          48,
+          116
+        ]
+      ]
+    },
+    {
+      "threshold": 0.41,
+      "melanoma_recall": 0.689,
+      "melanoma_precision": 0.3965,
+      "other_flagged_rate": 0.1302,
+      "macro_f1": 0.7074,
+      "confusion_matrix": [
+        [
+          1149,
+          172
+        ],
+        [
+          51,
+          113
+        ]
+      ]
+    },
+    {
+      "threshold": 0.42,
+      "melanoma_recall": 0.6829,
+      "melanoma_precision": 0.4058,
+      "other_flagged_rate": 0.1241,
+      "macro_f1": 0.7119,
+      "confusion_matrix": [
+        [
+          1157,
+          164
+        ],
+        [
+          52,
+          112
+        ]
+      ]
+    },
+    {
+      "threshold": 0.43,
+      "melanoma_recall": 0.6707,
+      "melanoma_precision": 0.4059,
+      "other_flagged_rate": 0.1219,
+      "macro_f1": 0.7105,
+      "confusion_matrix": [
+        [
+          1160,
+          161
+        ],
+        [
+          54,
+          110
+        ]
+      ]
+    },
+    {
+      "threshold": 0.44,
+      "melanoma_recall": 0.6707,
+      "melanoma_precision": 0.4167,
+      "other_flagged_rate": 0.1166,
+      "macro_f1": 0.7161,
+      "confusion_matrix": [
+        [
+          1167,
+          154
+        ],
+        [
+          54,
+          110
+        ]
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "melanoma_recall": 0.6707,
+      "melanoma_precision": 0.4198,
+      "other_flagged_rate": 0.1151,
+      "macro_f1": 0.7177,
+      "confusion_matrix": [
+        [
+          1169,
+          152
+        ],
+        [
+          54,
+          110
+        ]
+      ]
+    },
+    {
+      "threshold": 0.46,
+      "melanoma_recall": 0.6646,
+      "melanoma_precision": 0.4208,
+      "other_flagged_rate": 0.1136,
+      "macro_f1": 0.7174,
+      "confusion_matrix": [
+        [
+          1171,
+          150
+        ],
+        [
+          55,
+          109
+        ]
+      ]
+    },
+    {
+      "threshold": 0.47,
+      "melanoma_recall": 0.6646,
+      "melanoma_precision": 0.4343,
+      "other_flagged_rate": 0.1075,
+      "macro_f1": 0.7241,
+      "confusion_matrix": [
+        [
+          1179,
+          142
+        ],
+        [
+          55,
+          109
+        ]
+      ]
+    },
+    {
+      "threshold": 0.48,
+      "melanoma_recall": 0.6585,
+      "melanoma_precision": 0.439,
+      "other_flagged_rate": 0.1045,
+      "macro_f1": 0.7255,
+      "confusion_matrix": [
+        [
+          1183,
+          138
+        ],
+        [
+          56,
+          108
+        ]
+      ]
+    },
+    {
+      "threshold": 0.49,
+      "melanoma_recall": 0.6402,
+      "melanoma_precision": 0.4375,
+      "other_flagged_rate": 0.1022,
+      "macro_f1": 0.7221,
+      "confusion_matrix": [
+        [
+          1186,
+          135
+        ],
+        [
+          59,
+          105
+        ]
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "melanoma_recall": 0.622,
+      "melanoma_precision": 0.4378,
+      "other_flagged_rate": 0.0992,
+      "macro_f1": 0.7194,
+      "confusion_matrix": [
+        [
+          1190,
+          131
+        ],
+        [
+          62,
+          102
+        ]
+      ]
+    },
+    {
+      "threshold": 0.51,
+      "melanoma_recall": 0.622,
+      "melanoma_precision": 0.4416,
+      "other_flagged_rate": 0.0977,
+      "macro_f1": 0.7211,
+      "confusion_matrix": [
+        [
+          1192,
+          129
+        ],
+        [
+          62,
+          102
+        ]
+      ]
+    },
+    {
+      "threshold": 0.52,
+      "melanoma_recall": 0.622,
+      "melanoma_precision": 0.4493,
+      "other_flagged_rate": 0.0946,
+      "macro_f1": 0.7246,
+      "confusion_matrix": [
+        [
+          1196,
+          125
+        ],
+        [
+          62,
+          102
+        ]
+      ]
+    },
+    {
+      "threshold": 0.53,
+      "melanoma_recall": 0.6037,
+      "melanoma_precision": 0.448,
+      "other_flagged_rate": 0.0924,
+      "macro_f1": 0.721,
+      "confusion_matrix": [
+        [
+          1199,
+          122
+        ],
+        [
+          65,
+          99
+        ]
+      ]
+    },
+    {
+      "threshold": 0.54,
+      "melanoma_recall": 0.5793,
+      "melanoma_precision": 0.4419,
+      "other_flagged_rate": 0.0908,
+      "macro_f1": 0.7142,
+      "confusion_matrix": [
+        [
+          1201,
+          120
+        ],
+        [
+          69,
+          95
+        ]
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "melanoma_recall": 0.5549,
+      "melanoma_precision": 0.4439,
+      "other_flagged_rate": 0.0863,
+      "macro_f1": 0.7107,
+      "confusion_matrix": [
+        [
+          1207,
+          114
+        ],
+        [
+          73,
+          91
+        ]
+      ]
+    },
+    {
+      "threshold": 0.56,
+      "melanoma_recall": 0.5305,
+      "melanoma_precision": 0.4416,
+      "other_flagged_rate": 0.0833,
+      "macro_f1": 0.7052,
+      "confusion_matrix": [
+        [
+          1211,
+          110
+        ],
+        [
+          77,
+          87
+        ]
+      ]
+    },
+    {
+      "threshold": 0.57,
+      "melanoma_recall": 0.5,
+      "melanoma_precision": 0.4432,
+      "other_flagged_rate": 0.078,
+      "macro_f1": 0.6997,
+      "confusion_matrix": [
+        [
+          1218,
+          103
+        ],
+        [
+          82,
+          82
+        ]
+      ]
+    },
+    {
+      "threshold": 0.58,
+      "melanoma_recall": 0.4695,
+      "melanoma_precision": 0.44,
+      "other_flagged_rate": 0.0742,
+      "macro_f1": 0.692,
+      "confusion_matrix": [
+        [
+          1223,
+          98
+        ],
+        [
+          87,
+          77
+        ]
+      ]
+    },
+    {
+      "threshold": 0.59,
+      "melanoma_recall": 0.4695,
+      "melanoma_precision": 0.4503,
+      "other_flagged_rate": 0.0712,
+      "macro_f1": 0.6955,
+      "confusion_matrix": [
+        [
+          1227,
+          94
+        ],
+        [
+          87,
+          77
+        ]
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "melanoma_recall": 0.4634,
+      "melanoma_precision": 0.4634,
+      "other_flagged_rate": 0.0666,
+      "macro_f1": 0.6984,
+      "confusion_matrix": [
+        [
+          1233,
+          88
+        ],
+        [
+          88,
+          76
+        ]
+      ]
+    },
+    {
+      "threshold": 0.61,
+      "melanoma_recall": 0.4268,
+      "melanoma_precision": 0.4575,
+      "other_flagged_rate": 0.0628,
+      "macro_f1": 0.6875,
+      "confusion_matrix": [
+        [
+          1238,
+          83
+        ],
+        [
+          94,
+          70
+        ]
+      ]
+    },
+    {
+      "threshold": 0.62,
+      "melanoma_recall": 0.4207,
+      "melanoma_precision": 0.4631,
+      "other_flagged_rate": 0.0606,
+      "macro_f1": 0.6875,
+      "confusion_matrix": [
+        [
+          1241,
+          80
+        ],
+        [
+          95,
+          69
+        ]
+      ]
+    },
+    {
+      "threshold": 0.63,
+      "melanoma_recall": 0.4085,
+      "melanoma_precision": 0.4653,
+      "other_flagged_rate": 0.0583,
+      "macro_f1": 0.6849,
+      "confusion_matrix": [
+        [
+          1244,
+          77
+        ],
+        [
+          97,
+          67
+        ]
+      ]
+    },
+    {
+      "threshold": 0.64,
+      "melanoma_recall": 0.4024,
+      "melanoma_precision": 0.4748,
+      "other_flagged_rate": 0.0553,
+      "macro_f1": 0.6858,
+      "confusion_matrix": [
+        [
+          1248,
+          73
+        ],
+        [
+          98,
+          66
+        ]
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "melanoma_recall": 0.3841,
+      "melanoma_precision": 0.4773,
+      "other_flagged_rate": 0.0522,
+      "macro_f1": 0.6811,
+      "confusion_matrix": [
+        [
+          1252,
+          69
+        ],
+        [
+          101,
+          63
+        ]
+      ]
+    },
+    {
+      "threshold": 0.66,
+      "melanoma_recall": 0.372,
+      "melanoma_precision": 0.4729,
+      "other_flagged_rate": 0.0515,
+      "macro_f1": 0.6763,
+      "confusion_matrix": [
+        [
+          1253,
+          68
+        ],
+        [
+          103,
+          61
+        ]
+      ]
+    },
+    {
+      "threshold": 0.67,
+      "melanoma_recall": 0.3598,
+      "melanoma_precision": 0.4758,
+      "other_flagged_rate": 0.0492,
+      "macro_f1": 0.6732,
+      "confusion_matrix": [
+        [
+          1256,
+          65
+        ],
+        [
+          105,
+          59
+        ]
+      ]
+    },
+    {
+      "threshold": 0.68,
+      "melanoma_recall": 0.3293,
+      "melanoma_precision": 0.4696,
+      "other_flagged_rate": 0.0462,
+      "macro_f1": 0.6618,
+      "confusion_matrix": [
+        [
+          1260,
+          61
+        ],
+        [
+          110,
+          54
+        ]
+      ]
+    },
+    {
+      "threshold": 0.69,
+      "melanoma_recall": 0.3232,
+      "melanoma_precision": 0.4775,
+      "other_flagged_rate": 0.0439,
+      "macro_f1": 0.6614,
+      "confusion_matrix": [
+        [
+          1263,
+          58
+        ],
+        [
+          111,
+          53
+        ]
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "melanoma_recall": 0.3232,
+      "melanoma_precision": 0.4907,
+      "other_flagged_rate": 0.0416,
+      "macro_f1": 0.6641,
+      "confusion_matrix": [
+        [
+          1266,
+          55
+        ],
+        [
+          111,
+          53
+        ]
+      ]
+    },
+    {
+      "threshold": 0.71,
+      "melanoma_recall": 0.3049,
+      "melanoma_precision": 0.5051,
+      "other_flagged_rate": 0.0371,
+      "macro_f1": 0.66,
+      "confusion_matrix": [
+        [
+          1272,
+          49
+        ],
+        [
+          114,
+          50
+        ]
+      ]
+    },
+    {
+      "threshold": 0.72,
+      "melanoma_recall": 0.2927,
+      "melanoma_precision": 0.5053,
+      "other_flagged_rate": 0.0356,
+      "macro_f1": 0.6553,
+      "confusion_matrix": [
+        [
+          1274,
+          47
+        ],
+        [
+          116,
+          48
+        ]
+      ]
+    },
+    {
+      "threshold": 0.73,
+      "melanoma_recall": 0.2744,
+      "melanoma_precision": 0.4945,
+      "other_flagged_rate": 0.0348,
+      "macro_f1": 0.6461,
+      "confusion_matrix": [
+        [
+          1275,
+          46
+        ],
+        [
+          119,
+          45
+        ]
+      ]
+    },
+    {
+      "threshold": 0.74,
+      "melanoma_recall": 0.2683,
+      "melanoma_precision": 0.5176,
+      "other_flagged_rate": 0.031,
+      "macro_f1": 0.6471,
+      "confusion_matrix": [
+        [
+          1280,
+          41
+        ],
+        [
+          120,
+          44
+        ]
+      ]
+    },
+    {
+      "threshold": 0.75,
+      "melanoma_recall": 0.2622,
+      "melanoma_precision": 0.5181,
+      "other_flagged_rate": 0.0303,
+      "macro_f1": 0.6445,
+      "confusion_matrix": [
+        [
+          1281,
+          40
+        ],
+        [
+          121,
+          43
+        ]
+      ]
+    },
+    {
+      "threshold": 0.76,
+      "melanoma_recall": 0.2561,
+      "melanoma_precision": 0.5316,
+      "other_flagged_rate": 0.028,
+      "macro_f1": 0.6437,
+      "confusion_matrix": [
+        [
+          1284,
+          37
+        ],
+        [
+          122,
+          42
+        ]
+      ]
+    },
+    {
+      "threshold": 0.77,
+      "melanoma_recall": 0.2439,
+      "melanoma_precision": 0.5479,
+      "other_flagged_rate": 0.025,
+      "macro_f1": 0.6401,
+      "confusion_matrix": [
+        [
+          1288,
+          33
+        ],
+        [
+          124,
+          40
+        ]
+      ]
+    },
+    {
+      "threshold": 0.78,
+      "melanoma_recall": 0.2378,
+      "melanoma_precision": 0.5652,
+      "other_flagged_rate": 0.0227,
+      "macro_f1": 0.6391,
+      "confusion_matrix": [
+        [
+          1291,
+          30
+        ],
+        [
+          125,
+          39
+        ]
+      ]
+    },
+    {
+      "threshold": 0.79,
+      "melanoma_recall": 0.2317,
+      "melanoma_precision": 0.5672,
+      "other_flagged_rate": 0.022,
+      "macro_f1": 0.6362,
+      "confusion_matrix": [
+        [
+          1292,
+          29
+        ],
+        [
+          126,
+          38
+        ]
+      ]
+    },
+    {
+      "threshold": 0.8,
+      "melanoma_recall": 0.2195,
+      "melanoma_precision": 0.6,
+      "other_flagged_rate": 0.0182,
+      "macro_f1": 0.633,
+      "confusion_matrix": [
+        [
+          1297,
+          24
+        ],
+        [
+          128,
+          36
+        ]
+      ]
+    },
+    {
+      "threshold": 0.81,
+      "melanoma_recall": 0.2134,
+      "melanoma_precision": 0.614,
+      "other_flagged_rate": 0.0167,
+      "macro_f1": 0.6309,
+      "confusion_matrix": [
+        [
+          1299,
+          22
+        ],
+        [
+          129,
+          35
+        ]
+      ]
+    },
+    {
+      "threshold": 0.82,
+      "melanoma_recall": 0.2073,
+      "melanoma_precision": 0.6182,
+      "other_flagged_rate": 0.0159,
+      "macro_f1": 0.6278,
+      "confusion_matrix": [
+        [
+          1300,
+          21
+        ],
+        [
+          130,
+          34
+        ]
+      ]
+    },
+    {
+      "threshold": 0.83,
+      "melanoma_recall": 0.189,
+      "melanoma_precision": 0.6596,
+      "other_flagged_rate": 0.0121,
+      "macro_f1": 0.6199,
+      "confusion_matrix": [
+        [
+          1305,
+          16
+        ],
+        [
+          133,
+          31
+        ]
+      ]
+    },
+    {
+      "threshold": 0.84,
+      "melanoma_recall": 0.1768,
+      "melanoma_precision": 0.6905,
+      "other_flagged_rate": 0.0098,
+      "macro_f1": 0.614,
+      "confusion_matrix": [
+        [
+          1308,
+          13
+        ],
+        [
+          135,
+          29
+        ]
+      ]
+    },
+    {
+      "threshold": 0.85,
+      "melanoma_recall": 0.1707,
+      "melanoma_precision": 0.7,
+      "other_flagged_rate": 0.0091,
+      "macro_f1": 0.6105,
+      "confusion_matrix": [
+        [
+          1309,
+          12
+        ],
+        [
+          136,
+          28
+        ]
+      ]
+    },
+    {
+      "threshold": 0.86,
+      "melanoma_recall": 0.1585,
+      "melanoma_precision": 0.7429,
+      "other_flagged_rate": 0.0068,
+      "macro_f1": 0.6041,
+      "confusion_matrix": [
+        [
+          1312,
+          9
+        ],
+        [
+          138,
+          26
+        ]
+      ]
+    },
+    {
+      "threshold": 0.87,
+      "melanoma_recall": 0.1463,
+      "melanoma_precision": 0.7273,
+      "other_flagged_rate": 0.0068,
+      "macro_f1": 0.595,
+      "confusion_matrix": [
+        [
+          1312,
+          9
+        ],
+        [
+          140,
+          24
+        ]
+      ]
+    },
+    {
+      "threshold": 0.88,
+      "melanoma_recall": 0.1463,
+      "melanoma_precision": 0.75,
+      "other_flagged_rate": 0.0061,
+      "macro_f1": 0.5958,
+      "confusion_matrix": [
+        [
+          1313,
+          8
+        ],
+        [
+          140,
+          24
+        ]
+      ]
+    },
+    {
+      "threshold": 0.89,
+      "melanoma_recall": 0.1402,
+      "melanoma_precision": 0.7419,
+      "other_flagged_rate": 0.0061,
+      "macro_f1": 0.5911,
+      "confusion_matrix": [
+        [
+          1313,
+          8
+        ],
+        [
+          141,
+          23
+        ]
+      ]
+    },
+    {
+      "threshold": 0.9,
+      "melanoma_recall": 0.122,
+      "melanoma_precision": 0.7692,
+      "other_flagged_rate": 0.0045,
+      "macro_f1": 0.5783,
+      "confusion_matrix": [
+        [
+          1315,
+          6
+        ],
+        [
+          144,
+          20
+        ]
+      ]
+    },
+    {
+      "threshold": 0.91,
+      "melanoma_recall": 0.1159,
+      "melanoma_precision": 0.8261,
+      "other_flagged_rate": 0.003,
+      "macro_f1": 0.5748,
+      "confusion_matrix": [
+        [
+          1317,
+          4
+        ],
+        [
+          145,
+          19
+        ]
+      ]
+    },
+    {
+      "threshold": 0.92,
+      "melanoma_recall": 0.0915,
+      "melanoma_precision": 0.7895,
+      "other_flagged_rate": 0.003,
+      "macro_f1": 0.5545,
+      "confusion_matrix": [
+        [
+          1317,
+          4
+        ],
+        [
+          149,
+          15
+        ]
+      ]
+    },
+    {
+      "threshold": 0.93,
+      "melanoma_recall": 0.0793,
+      "melanoma_precision": 0.8667,
+      "other_flagged_rate": 0.0015,
+      "macro_f1": 0.5452,
+      "confusion_matrix": [
+        [
+          1319,
+          2
+        ],
+        [
+          151,
+          13
+        ]
+      ]
+    },
+    {
+      "threshold": 0.94,
+      "melanoma_recall": 0.0671,
+      "melanoma_precision": 0.8462,
+      "other_flagged_rate": 0.0015,
+      "macro_f1": 0.5344,
+      "confusion_matrix": [
+        [
+          1319,
+          2
+        ],
+        [
+          153,
+          11
+        ]
+      ]
+    },
+    {
+      "threshold": 0.95,
+      "melanoma_recall": 0.0427,
+      "melanoma_precision": 0.7778,
+      "other_flagged_rate": 0.0015,
+      "macro_f1": 0.512,
+      "confusion_matrix": [
+        [
+          1319,
+          2
+        ],
+        [
+          157,
+          7
+        ]
+      ]
+    }
+  ],
+  "test_at_default_0.5": {
+    "threshold": 0.5,
+    "melanoma_recall": 0.657,
+    "melanoma_precision": 0.4748,
+    "other_flagged_rate": 0.0939,
+    "macro_f1": 0.7402,
+    "confusion_matrix": [
+      [
+        1206,
+        125
+      ],
+      [
+        59,
+        113
+      ]
+    ]
+  },
+  "test_at_chosen": {
+    "threshold": 0.23,
+    "melanoma_recall": 0.8721,
+    "melanoma_precision": 0.3356,
+    "other_flagged_rate": 0.2231,
+    "macro_f1": 0.6755,
+    "confusion_matrix": [
+      [
+        1034,
+        297
+      ],
+      [
+        22,
+        150
+      ]
+    ]
+  }
+}
