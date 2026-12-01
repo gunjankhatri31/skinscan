@@ -1,0 +1,10 @@
+group,image_id,dx,melanoma_prob
+caught,ISIC_0032873,mel,0.9238
+caught,ISIC_0025904,mel,0.5611
+caught,ISIC_0024652,mel,0.8187
+missed,ISIC_0033362,mel,0.2233
+missed,ISIC_0027838,mel,0.237
+missed,ISIC_0027573,mel,0.4073
+false_alarm,ISIC_0027146,bcc,0.6631
+false_alarm,ISIC_0026347,nv,0.6519
+false_alarm,ISIC_0033007,nv,0.6461
