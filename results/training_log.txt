@@ -1,0 +1,25 @@
+/kaggle/working/skinscan
+5:SPLIT_DIR = '/kaggle/input/datasets/gunjankhatri31/skinscan-splits'
+24:DATA_ROOT = '/kaggle/input/datasets/kmader/skin-cancer-mnist-ham10000'
+25:SPLIT_DIR = '/kaggle/input/datasets/gunjankhatri31/skinscan-splits'
+task=binary classes=['other', 'melanoma'] device=cuda
+images: train=7027 val=1485 test=1503
+Downloading: "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth" to /root/.cache/torch/hub/checkpoints/efficientnet_b0_rwightman-7f5810bc.pth
+100%|███████████████████████████████████████| 20.5M/20.5M [00:00<00:00, 130MB/s]
+epoch  1/15  loss 0.5528  val macro-F1 0.5912  val acc 0.7232  (216s)
+epoch  2/15  loss 0.5077  val macro-F1 0.5713  val acc 0.6741  (54s)
+epoch  3/15  loss 0.4964  val macro-F1 0.5849  val acc 0.6956  (53s)
+epoch  4/15  loss 0.4590  val macro-F1 0.6253  val acc 0.7495  (59s)
+epoch  5/15  loss 0.3767  val macro-F1 0.6997  val acc 0.8411  (55s)
+epoch  6/15  loss 0.3303  val macro-F1 0.7194  val acc 0.8700  (54s)
+epoch  7/15  loss 0.2886  val macro-F1 0.7077  val acc 0.8606  (54s)
+epoch  8/15  loss 0.2463  val macro-F1 0.6844  val acc 0.8310  (54s)
+epoch  9/15  loss 0.2334  val macro-F1 0.6928  val acc 0.8310  (54s)
+epoch 10/15  loss 0.1892  val macro-F1 0.7157  val acc 0.8680  (55s)
+early stopping: no improvement for 4 epochs
+
+best epoch 6, val macro-F1 0.7194
+TEST accuracy 0.8782  macro-F1 0.7411
+TEST recall per class: {'other': 0.9068, 'melanoma': 0.657}
+wrote /kaggle/working/best.pt and metrics.json
+[[1207, 124], [59, 113]]
