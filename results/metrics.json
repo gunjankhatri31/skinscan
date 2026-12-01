@@ -1,0 +1,114 @@
+{
+  "task": "binary",
+  "classes": [
+    "other",
+    "melanoma"
+  ],
+  "seed": 42,
+  "best_epoch": 6,
+  "images": {
+    "train": 7027,
+    "val": 1485,
+    "test": 1503
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5528,
+      "val_macro_f1": 0.5912,
+      "val_accuracy": 0.7232
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5077,
+      "val_macro_f1": 0.5713,
+      "val_accuracy": 0.6741
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4964,
+      "val_macro_f1": 0.5849,
+      "val_accuracy": 0.6956
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.459,
+      "val_macro_f1": 0.6253,
+      "val_accuracy": 0.7495
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3767,
+      "val_macro_f1": 0.6997,
+      "val_accuracy": 0.8411
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3303,
+      "val_macro_f1": 0.7194,
+      "val_accuracy": 0.87
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2886,
+      "val_macro_f1": 0.7077,
+      "val_accuracy": 0.8606
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2463,
+      "val_macro_f1": 0.6844,
+      "val_accuracy": 0.831
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2334,
+      "val_macro_f1": 0.6928,
+      "val_accuracy": 0.831
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1892,
+      "val_macro_f1": 0.7157,
+      "val_accuracy": 0.868
+    }
+  ],
+  "val": {
+    "accuracy": 0.87003367003367,
+    "macro_f1": 0.7194220939988115,
+    "recall_per_class": {
+      "other": 0.9008,
+      "melanoma": 0.622
+    },
+    "confusion_matrix": [
+      [
+        1190,
+        131
+      ],
+      [
+        62,
+        102
+      ]
+    ],
+    "roc_auc": 0.8767886486586289
+  },
+  "test": {
+    "accuracy": 0.8782435129740519,
+    "macro_f1": 0.7410506574729352,
+    "recall_per_class": {
+      "other": 0.9068,
+      "melanoma": 0.657
+    },
+    "confusion_matrix": [
+      [
+        1207,
+        124
+      ],
+      [
+        59,
+        113
+      ]
+    ],
+    "roc_auc": 0.9118515541732917
+  }
+}
