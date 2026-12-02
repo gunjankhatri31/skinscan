@@ -1,135 +1,164 @@
-SkinScan: Melanoma Detection in Dermatoscopic Images
+SkinScan: Melanoma Screening from Dermatoscopic Images
 
-SkinScan is a deep learning classifier that estimates the probability that a pigmented skin lesion is melanoma. It fine-tunes an ImageNet-pretrained EfficientNet-B0 on the HAM10000 dataset, evaluates it on lesion-level held-out splits, explores a decision threshold chosen on validation data, and explains predictions with Grad-CAM heatmaps.
+SkinScan is a research prototype that estimates the probability that a pigmented skin lesion is melanoma. It combines an EfficientNet-B0 classifier trained on the HAM10000 dataset, a FastAPI service that returns predictions and Grad-CAM heatmaps, and a React web interface.
 
-Research and educational project. Not a medical device. Do not use it for diagnosis.
+Research and educational use only. This is not a medical device. Do not use it for diagnosis or treatment decisions.
+
+Status: Model training, threshold analysis, the API, and the web interface are complete. Public deployment is pending.
 
 Results
 
-Test set: 1,503 images from lesions not seen during training, including 172 melanoma images. The checkpoint was chosen by validation macro-F1 (best epoch 6), and the test set was scored once for these results. The default threshold of 0.5 is reported here. A lower, high-sensitivity threshold is covered in the next section.
+The held-out test set contains 1,503 images from 1,120 lesions, including 172 melanomas. Results are reported at two thresholds: 0.50 (the default) and 0.23 (selected on validation data, as described below).
 
-Metric	Value
-Macro-F1	0.741
-Melanoma recall (sensitivity)	0.657 (113 of 172)
-Melanoma precision	0.477 (113 of 237 flagged)
-Melanoma F1	0.553
-Non-melanoma recall (specificity)	0.907
-Accuracy	0.878
+Threshold	Melanoma sensitivity	Melanoma precision	Benign lesions flagged	Macro-F1
+0.50 (default)	65.7% (113 of 172)	47.5% (113 of 238 flagged)	9.4% (125 of 1,331)	0.740
+0.23 (screening)	87.2% (150 of 172)	33.6% (150 of 447 flagged)	22.3% (297 of 1,331)	0.676
 
-Accuracy is not the main metric here. Predicting "other" for every image scores 0.886 on this test set, because 89% of images are not melanoma. Use macro-F1 and melanoma recall to compare models.
+Notes:
 
-Confusion matrix (rows are true labels, columns are predictions)
+At 0.50, the confusion matrix is: 1,206 benign lesions correctly classified and 125 flagged; 113 melanomas detected and 59 missed.
+Accuracy at 0.50 is 87.8%. It is not a useful headline metric here, because classifying every image as benign would score 88.6%.
+The training log reports 124 benign false alarms at 0.50. That figure comes from the mixed-precision evaluation during training. The table uses the full-precision evaluation in threshold.py, which gives 125. The difference is one image.
+At 0.23, the 95% confidence interval for melanoma sensitivity is roughly 81% to 91%.
 
-	Predicted other	Predicted melanoma
-True other (1,331)	1,207	124
-True melanoma (172)	59	113
+Full training history and metrics are in results/metrics.json, the training log in results/training_log.txt, and the complete threshold sweep in results/threshold_results.json.
 
-At the default threshold of 0.5, the model misses about one in three melanomas (59 of 172). It also flags about 9% of benign lesions (124 of 1,331), so fewer than half of its melanoma flags are correct. The 95% confidence interval for melanoma recall is roughly 56% to 75%, because the test set has only 172 melanoma images.
+Threshold selection
 
-Full metrics and per-epoch history: results/metrics.json. Training log and confusion matrix: results/training_log.txt.
+The screening threshold was chosen on the validation set, before the test set was scored, using this rule: choose the highest threshold whose validation melanoma sensitivity is at least 0.85. The 0.85 target is a project choice, not a clinical standard.
 
-Threshold analysis
+Threshold	Validation sensitivity	Validation precision	Benign lesions flagged
+0.50	0.622	0.438	9.9%
+0.24	0.829	0.317	22.2%
+0.23	0.854	0.317	22.9%
 
-The default threshold of 0.5 misses about a third of melanomas. To test whether a lower threshold helps, the threshold was selected on the validation set, using a rule fixed before the test set was scored: choose the highest threshold whose validation melanoma recall is at least 0.85. The 85% target is a design choice made for this project, not a clinical standard.
-
-Threshold 0.23 met the target on validation, with recall of 0.854 (140 of 164 melanomas). Threshold 0.24 dropped to 0.829 on validation, so recall changes by several points between adjacent thresholds, and the exact value is not stable.
-
-Validation (used to choose the threshold)
-
-Threshold	Melanoma recall	Melanoma precision	Benign flagged	Macro-F1
-0.50	0.622	0.438	9.9%	0.719
-0.23	0.854	0.317	22.9%	0.662
-
-Test (scored once at each threshold; the 0.5 column is a full-precision rerun, which differs by one benign image from the training log)
-
-Metric	Threshold 0.5	Threshold 0.23
-Melanoma recall	0.657 (113 of 172)	0.872 (150 of 172)
-Melanomas missed	59	22
-Benign lesions flagged	125 of 1,331 (9.4%)	297 of 1,331 (22.3%)
-Melanoma precision	0.475	0.336
-Macro-F1	0.740	0.676
-
-At 0.23, the model catches 37 more melanomas but flags 172 more benign lesions. About two of every three melanoma flags are false alarms. Any screening use at this threshold would need a clinician to review every flag. The threshold results are in results/threshold_results.json, which includes the full validation sweep from 0.05 to 0.95.
+Sensitivity changes by 2.5 percentage points between 0.23 and 0.24. The selected value therefore depends on the validation split, and a different split could select a different threshold.
 
 Grad-CAM explanations
 
-Grad-CAM highlights the image regions that most influenced the melanoma score. Each figure shows the lesion image (top) and the heatmap overlay (bottom). Examples were drawn at random from three groups using seed 42.
+Grad-CAM is computed from EfficientNet-B0's final convolutional block. For a 224 × 224 input, this block produces a 7 × 7 map, so each cell of the heatmap covers about 32 × 32 pixels.
 
-Melanoma correctly detected
+The figures below show three randomly selected test images per group (seed 42).
 
-Melanoma missed
+Correctly flagged melanomas
+
+Missed melanomas
 
 Benign lesions flagged as melanoma
 
-Heatmaps show where the network responded. They do not show why a lesion is malignant, and they can highlight irrelevant features such as borders or artifacts. The Grad-CAM script recomputes predictions in full precision, so its false-alarm count (125) differs by one from the mixed-precision evaluation in the training log (124).
+Location of the strongest response on the first five melanomas in the metadata file
+
+Image	Probability	Flagged at 0.23	Location of strongest response
+ISIC_0025964	66.4%	Yes	Off the lesion, lower-right corner
+ISIC_0027190	56.7%	Yes	Off the lesion, just outside the left border
+ISIC_0028086	67.3%	Yes	On the lesion, along the right border
+ISIC_0030623	78.6%	Yes	On a separate small red lesion in the same image
+ISIC_0031023	94.1%	Yes	On the lesion
+
+In three of these five examples, the strongest response lies off the main lesion. These five images are the first five melanomas in the metadata file, not a random sample, so they do not estimate how often this occurs.
+
+Grad-CAM shows where the network responded most strongly. It does not establish which features determine the score.
 
 Dataset
 
-HAM10000 contains 10,015 dermatoscopic images from 7,470 unique lesions, across seven diagnostic categories. Melanoma accounts for 1,113 images (11%), and melanocytic nevi for 6,705 (67%). Images come from the Medical University of Vienna and a private practice in Queensland, Australia. Diagnoses were confirmed by histopathology for more than half of the cases, and by follow-up, expert consensus, or in-vivo confocal microscopy for the rest.
+HAM10000 contains 10,015 dermatoscopic images from 7,470 lesions across seven diagnostic categories. Melanoma accounts for 1,113 images (11%) and melanocytic nevi for 6,705 (67%). The images were collected at the Medical University of Vienna and a private practice in Queensland, Australia. Diagnoses were confirmed histopathologically for more than half of the cases, and by follow-up, expert consensus, or in vivo confocal microscopy for the remainder.
 
-The task is binary: melanoma versus all other diagnoses.
+The classification task is binary: melanoma versus all other categories.
 
-Splits. Splits are made by lesion and stratified by diagnosis, with seed 42. All images of a lesion go into the same split, and the split script checks for overlap before writing files.
+Splits are assigned by lesion and stratified by diagnosis, with seed 42. All images of a lesion are placed in the same split, and model/split.py checks for overlap before writing the split files.
 
 Split	Lesions	Images	Melanoma images
 Train	5,230	7,027	777
 Validation	1,120	1,485	164
 Test	1,120	1,503	172
-Method
-Model: EfficientNet-B0 with ImageNet weights. The final layer is replaced with a two-class output.
-Phase 1: Train only the classifier head for 3 epochs (learning rate 1e-3, backbone frozen).
-Phase 2: Fine-tune the whole network for up to 12 epochs (learning rate 1e-4, AdamW, cosine schedule).
-Early stopping: Stop after 4 epochs without improvement in validation macro-F1. The run stopped after epoch 10.
-Class imbalance: Cross-entropy loss weighted by inverse class frequency.
-Augmentation: Random resized crop, horizontal and vertical flips, rotation up to 20 degrees, and color jitter.
-Input and hardware: 224 × 224 pixels, batch size 32, mixed precision on an NVIDIA T4 GPU in Kaggle.
+Model and training
+Architecture: EfficientNet-B0 with ImageNet weights. The final layer is replaced with a two-class output.
+Phase 1: Classifier head only, 3 epochs, learning rate 1e-3.
+Phase 2: Full network, up to 12 epochs, learning rate 1e-4, AdamW, cosine schedule.
+Early stopping: Training stops after 4 epochs without improvement in validation macro-F1. The run stopped after epoch 10.
+Model selection: Epoch 6, with validation macro-F1 of 0.719.
+Loss: Cross-entropy weighted by inverse class frequency.
+Augmentation: Random resized crop (scale 0.75 to 1.0), horizontal and vertical flips, rotation up to 20 degrees, and colour jitter.
+Input and hardware: 224 × 224 pixels, batch size 32, mixed precision, NVIDIA T4 GPU on Kaggle.
 
-Validation macro-F1 peaked at 0.719 in epoch 6 and fluctuated between 0.68 and 0.72 across epochs 5 to 10.
+The validation and test sets were not used for training.
+
+Application
+API (api/)
+
+A FastAPI service with two endpoints:
+
+GET /health returns the service status and whether the model is loaded.
+POST /predict?heatmap=true accepts a JPEG, PNG, or WebP image of up to 10 MB. It returns the melanoma probability, flags at 0.50 and 0.23, and a Grad-CAM overlay as a base64-encoded PNG.
+
+Errors: 415 for an unsupported file type, 413 for a file over 10 MB, and 400 for a file that cannot be read as an image.
+
+The test suite (api/test_api.py) contains six tests, all passing. The tests use a randomly initialised model, so they do not require the trained weights.
+
+Web interface (web/)
+
+Built with React 18, TypeScript, and Vite. The interface supports:
+
+Image upload by drag and drop or file selection, with type and size checks
+Display of the uploaded image and the Grad-CAM overlay
+The probability, with markers at 0.23 and 0.50
+The outcome at each threshold and the test-set performance figures
+
+In development, requests to /api are forwarded to the local API. Production builds read the API address from the VITE_API_URL environment variable.
 
 Limitations
-Melanoma misses. About one in three melanomas was missed at the default threshold, and 22 of 172 (about one in eight) at threshold 0.23. The model must not be used to rule out melanoma.
-Low precision. At threshold 0.23, about two of three melanoma flags are false alarms. At 0.5, more than half are. In a screening setting, either setting would mean many unnecessary referrals.
-Small melanoma test set. With 172 melanoma images, the recall estimate is uncertain (roughly 56% to 75% at threshold 0.5).
-Threshold depends on one split. The 0.23 threshold was selected on one validation set. Recall moves several points between adjacent thresholds, so a different split could select a different value.
-Single split and run. Results come from one split (seed 42) and one training run. Variability across seeds has not been measured.
-Limited dataset diversity. HAM10000 has limited demographic and skin-tone diversity and comes from two sources. Performance on other populations, skin tones, cameras, or clinical settings is unknown.
-No clinical validation. The model has not been tested prospectively or on external data.
+Missed melanomas. At 0.50, about one in three melanomas (34%) is missed. At 0.23, about one in eight (13%) is missed.
+Low precision. At 0.23, about two in three melanoma flags are false alarms. Any screening use would require clinician review of every flag.
+Small melanoma test set. With 172 melanomas, estimates are uncertain. The 95% interval for sensitivity at 0.23 is roughly 81% to 91%.
+Threshold sensitivity. Validation sensitivity changes by 2.5 percentage points between thresholds 0.23 and 0.24.
+Single split, seed, and run. Results come from one split and one training run. Variation across seeds has not been measured.
+Dataset scope. HAM10000 comes from two sources and has limited demographic and skin-tone diversity. Performance on other populations, imaging devices, or clinical settings has not been measured.
+Image artefacts. Some images contain black borders and hair. The model has not been tested for its sensitivity to these features.
+Localisation. Grad-CAM at 7 × 7 gives coarse localisation. In three of five melanoma examples, the strongest response lies off the main lesion.
+No external or prospective validation. The model has not been evaluated on an independent dataset or in a clinical study.
 Repository structure
+api/
+  app.py                  FastAPI service: /health and /predict
+  test_api.py             API tests
 model/
-  split.py          Lesion-level, diagnosis-stratified split
-  train.py          EfficientNet-B0 training and evaluation
-  gradcam.py        Grad-CAM figures and example selection
-  threshold.py      Validation-based threshold selection and test scoring
+  split.py                Lesion-level, diagnosis-stratified split
+  train.py                EfficientNet-B0 training and evaluation (run on Kaggle)
+  gradcam.py              Grad-CAM figures and example selection (run on Kaggle)
+  threshold.py            Validation-based threshold selection and test scoring (run on Kaggle)
 results/
-  training_log.txt       Full training log and test confusion matrix
-  metrics.json           Per-epoch history and validation and test metrics
-  threshold_results.json Validation sweep and threshold test results
-  gradcam/               Grad-CAM figures and examples.csv
+  metrics.json            Per-epoch history and validation and test metrics
+  training_log.txt        Training log and test confusion matrix
+  threshold_results.json  Validation sweep and threshold test results
+  gradcam/                Grad-CAM figures and examples.csv
+web/
+  src/                    React and TypeScript interface
 
-The dataset and model weights are not included. Download HAM10000 from Kaggle, and regenerate the weights by running train.py.
+The dataset and model weights are not included. The API expects the trained weights at model/weights/best.pt.
 
 Reproducing the results
 Download HAM10000 from Kaggle and extract it to data/.
-Create the splits:
-python model/split.py
+Create the splits: python model/split.py
+In a Kaggle notebook with a GPU, attach the HAM10000 dataset and the split files. Set DATA_ROOT and SPLIT_DIR at the top of train.py, then run it. It writes best.pt and metrics.json.
+In the same notebook, run gradcam.py and threshold.py.
+Place best.pt at model/weights/best.pt.
+Start the API: cd api && uvicorn app:app --port 8000
+Start the web interface: cd web && npm install && npm run dev
 
-This writes data/splits/train.csv, val.csv, and test.csv.
-
-In a Kaggle notebook with a GPU, attach the HAM10000 dataset and the split files. Set DATA_ROOT and SPLIT_DIR at the top of train.py to the Kaggle input paths, then run it. It writes best.pt and metrics.json.
-In the same notebook, with best.pt attached, run gradcam.py to generate the figures.
-Run threshold.py in the same notebook to reproduce the threshold analysis.
-
-The code uses PyTorch, torchvision, scikit-learn, NumPy, Pillow, and Matplotlib. Versions are not pinned. The results were produced in Kaggle's default Python environment.
+Python package versions are not pinned for the training code, which ran in Kaggle's default environment. The web interface's dependencies are pinned in web/package-lock.json.
 
 Roadmap
-[x] Decision-threshold analysis on validation data, reported on the test set
-[ ] FastAPI backend that returns the prediction and Grad-CAM heatmap for an uploaded image
-[ ] React and TypeScript frontend
-[ ] Public deployment
+[x] Lesion-level splits and EfficientNet-B0 training
+[x] Grad-CAM figures
+[x] Validation-based threshold analysis
+[x] FastAPI service with tests
+[x] React web interface
+[ ] Public deployment of the API and web interface
+[ ] Review of Grad-CAM localisation across a random sample of melanomas
+[ ] Evaluation on an independent dataset
 Data license and citation
 
-HAM10000 is licensed under CC BY-NC-SA 4.0. Any use of the dataset must be non-commercial, and any work derived from it must be shared under the same license. Cite the dataset as:
+HAM10000 is licensed under CC BY-NC-SA 4.0. Any use of the dataset must be non-commercial, and any derived work must be shared under the same license. Cite the dataset as:
 
 Tschandl, P., Rosendahl, C., & Kittler, H. (2018). The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. Scientific Data, 5, 180161. https://doi.org/10.1038/sdata.2018.161
 
-Author: Gunjan Khatri
+Author: Gunjan Khatri Last updated: December 2026
