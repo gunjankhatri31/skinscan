@@ -1,4 +1,4 @@
-import type { PredictionResult } from '../api';
+﻿import type { PredictionResult } from '../api';
 
 interface Props {
   result: PredictionResult;
@@ -46,7 +46,7 @@ export default function ResultPanel({ result, originalUrl, fileName }: Props) {
           <figure>
             <img src={heatmapUrl} alt="Grad-CAM heatmap overlaid on the lesion" />
             <figcaption>
-              Grad-CAM overlay. Warmer colours mark the regions that most influenced the score.
+              Grad-CAM overlay showing where the network responded most strongly. At this resolution the map highlights broad areas, which can include surrounding skin, so it does not outline the lesion.
             </figcaption>
           </figure>
         )}
@@ -125,3 +125,6 @@ export default function ResultPanel({ result, originalUrl, fileName }: Props) {
     </section>
   );
 }
+
+
+
