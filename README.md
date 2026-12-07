@@ -212,8 +212,8 @@ The code uses PyTorch, torchvision, scikit-learn, NumPy, Pillow, and Matplotlib 
 - [x] FastAPI service with tests
 - [x] React web interface
 - [x] Public deployment (Render API and Vercel web interface)
-- [ ] Review of Grad-CAM localisation across a random sample of melanomas
-- [ ] Evaluation on an independent dataset
+- [x] Review of Grad-CAM localisation across a random sample of melanomas
+- [x] Evaluation on an independent dataset
 
 ## Data license and citation
 
