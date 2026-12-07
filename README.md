@@ -1,4 +1,4 @@
-import type { PredictionResult } from '../api';
+﻿import type { PredictionResult } from '../api';
 
 interface Props {
   result: PredictionResult;
